@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Sign In — Sentinel Paradise Inc.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#07111f;color:#e8eef6;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;
+ padding:48px 24px;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-family:'Space Grotesk','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;
+ font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#38bdf8;margin-bottom:26px}
+h1{font-family:'Space Grotesk','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;
+ font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:#9fb0c6;font-size:16px;margin-bottom:38px}
+.gate{background:#0c1a2e;border-radius:16px;padding:34px 32px;max-width:520px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c6;margin-bottom:12px}
+input{width:100%;background:#12243d;border:1px solid #1e3a5f;border-radius:10px;padding:14px 16px;
+ color:#e8eef6;font-size:17px;font-family:inherit}
+input:focus{outline:none;border-color:#38bdf8}
+button{margin-top:16px;background:#38bdf8;color:#07111f;border:0;border-radius:10px;padding:14px 26px;
+ font-size:16px;font-weight:700;font-family:'Space Grotesk','Avenir Next',Helvetica,Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.msg{margin-top:16px;font-size:15px;color:#f5c45e;min-height:22px}
+.hint{margin-top:18px;font-size:13px;color:#5b7fa6;line-height:1.6}
+.cards{display:flex;gap:18px;margin-bottom:40px;flex-wrap:wrap}
+.card{flex:1 1 220px;background:#0c1a2e;border-radius:16px;padding:26px 28px}
+.card .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c6;margin-bottom:12px}
+.card .amt{font-family:'Space Grotesk','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;
+ font-size:42px;font-weight:700;letter-spacing:-.02em}
+.sec{background:#0c1a2e;border-radius:16px;padding:12px 30px 22px;overflow-x:auto}
+.sec.note{padding:20px 30px;margin-top:20px;font-size:15px}
+.sec.note span{color:#9fb0c6}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fb0c6;
+ font-weight:500;text-align:right;padding:18px 0 14px}
+th.l{text-align:left}
+td{font-size:17px;padding:17px 0;border-top:1px solid #12243d;text-align:right}
+td.l{text-align:left}
+td .rate{display:block;font-size:13px;color:#9fb0c6;margin-top:3px}
+.num{font-family:'Space Grotesk','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600}
+tr.tot td{border-top:2px solid #38bdf8;font-size:21px;padding-top:20px}
+tr.tot td.l{font-family:'Space Grotesk','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700}
+.paid{color:#22d3a6}.open{color:#f5c45e}.zero{color:#9fb0c6}
+.foot2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+ margin-top:32px;padding-top:22px;border-top:1px solid #12243d;font-size:13px;color:#9fb0c6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="gate">
+    <div class="eyebrow">Sentinel Paradise Inc.</div>
+    <h1>Client Sign In</h1>
+    <div class="sub">Enter the passphrase provided to you.</div>
+    <div class="gate">
+      <label for="pw">Passphrase</label>
+      <input id="pw" type="password" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <button id="go">Open my account</button>
+      <div class="msg" id="msg"></div>
+      <div class="hint">This page holds no readable information until the correct passphrase is
+        entered. Everything is unlocked inside your own browser — nothing is sent anywhere.</div>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const PAYLOAD = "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";
+const ITER = 310000;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const eq = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i]);
+
+async function unlock(){
+  const pw = document.getElementById('pw').value.trim();
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('go');
+  if(!pw){ msg.textContent = 'Enter your passphrase.'; return; }
+  btn.disabled = true; msg.style.color = '#9fb0c6'; msg.textContent = 'Unlocking…';
+  try{
+    const blob = b64(PAYLOAD);
+    const salt = blob.slice(0,16), iv = blob.slice(16,32);
+    const ct = blob.slice(32, blob.length-32), mac = blob.slice(blob.length-32);
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw),
+                   'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits(
+                   {name:'PBKDF2', salt, iterations:ITER, hash:'SHA-256'}, base, 512));
+    const aesKey = await crypto.subtle.importKey('raw', bits.slice(0,32),
+                   {name:'AES-CBC'}, false, ['decrypt']);
+    const macKey = await crypto.subtle.importKey('raw', bits.slice(32,64),
+                   {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+    const signed = new Uint8Array(await crypto.subtle.sign('HMAC', macKey,
+                   (()=>{ const m = new Uint8Array(iv.length+ct.length);
+                          m.set(iv,0); m.set(ct,iv.length); return m; })()));
+    if(!eq(signed, mac)) throw new Error('bad');
+    const plain = await crypto.subtle.decrypt({name:'AES-CBC', iv}, aesKey, ct);
+    document.getElementById('gate').remove();
+    document.getElementById('out').innerHTML = new TextDecoder().decode(plain);
+  }catch(e){
+    msg.style.color = '#f5c45e';
+    msg.textContent = 'That passphrase did not open this account.';
+    btn.disabled = false;
+  }
+}
+document.getElementById('go').addEventListener('click', unlock);
+document.getElementById('pw').addEventListener('keydown', e => { if(e.key==='Enter') unlock(); });
+</script>
+</body>
+</html>
